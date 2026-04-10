@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.Python
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Virtual envs
+.venv/
+venv/
+env/
+ENV/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local output
+quickstart_output/
+*.log
+
+# Internal / pre-release validation scripts (kept local, not published)
+examples/v03_alpha_*.py

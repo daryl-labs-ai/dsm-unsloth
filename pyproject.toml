@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsm-unsloth"
+version = "0.3.1"
+description = "Provable memory for Unsloth training runs — bridge between DSM and Unsloth"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "DSM x Unsloth Integration Team"},
+]
+keywords = ["dsm", "unsloth", "llm", "fine-tuning", "provenance", "lineage", "memory"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # DSM memory kernel is OPTIONAL at runtime.
+    # Install with: pip install dsm-unsloth[dsm]
+    # Without it, only schemas and config are usable.
+]
+
+[project.optional-dependencies]
+dsm = [
+    "daryl-dsm>=0.9.0,<1.0",
+]
+unsloth = [
+    "unsloth",
+    "torch>=2.1.0",
+    "transformers>=4.40.0",
+]
+dev = [
+    "dsm-unsloth[dsm]",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-timeout>=2.0",
+    "ruff>=0.4.0",
+    "mypy>=1.0",
+]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-timeout>=2.0",
+]
+lint = [
+    "ruff>=0.4.0",
+    "mypy>=1.0",
+]
+all = [
+    "dsm-unsloth[dsm,unsloth]",
+]
+
+[project.urls]
+Homepage = "https://github.com/daryl-labs-ai/dsm-unsloth"
+Repository = "https://github.com/daryl-labs-ai/dsm-unsloth"
+Issues = "https://github.com/daryl-labs-ai/dsm-unsloth/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 30
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
